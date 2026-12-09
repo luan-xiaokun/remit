@@ -104,3 +104,6 @@ This repository contains code and synthetic test fixtures only. Skill packages,
 run data under `outputs/` (which may contain complete source text), reference
 annotations under `eval/cases/`, `eval/gold/`, `eval/manifests/` and
 `eval/results/`, and `config/*.local.yaml` stay local and are ignored by Git.
+
+The Skill packages used in the evaluation are listed, with their upstream
+locations and file hashes, in `packages/README.md`.

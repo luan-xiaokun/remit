@@ -1,0 +1,433 @@
+{
+  "evaluated": [
+    {
+      "package": "01-git-workflow",
+      "source": "GitSkills",
+      "repository": "xuanngoc2k2/nguyen-xuan-ngoc-test-pv",
+      "skill_md_path": "skills/git-workflow/SKILL.md",
+      "revision": "375c566d74ba51dca2830f57b337e36ee433d7cf",
+      "skill_md_git_blob": "01826afe45ba1edd301d79d48ed069eea7f6d58b",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 2113,
+          "sha256": "41845a350d6b1b9ef088e5fb453f084c18dc74189954b5a67a9d4bc34e7a2d03"
+        }
+      ]
+    },
+    {
+      "package": "02-auth",
+      "source": "GitSkills",
+      "repository": "microsoft/apm",
+      "skill_md_path": ".agents/skills/auth/SKILL.md",
+      "revision": "8993dcc6fd7171ef3881a9021a7f25b9439e1a29",
+      "skill_md_git_blob": "0192a91eb801c539dba27fc64fb4d0e1b3acdc3a",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 3031,
+          "sha256": "bf1039cb63dbb968d50dbf4a9e4ceec9a4c30e40e8dd666d404f1c39eda55bc0"
+        }
+      ]
+    },
+    {
+      "package": "03-edgehdf5-memory",
+      "source": "ClawHub",
+      "owner": "osobh",
+      "name": "edgehdf5-memory",
+      "version": "1.93.0",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 2726,
+          "sha256": "55b0d40a0ecb907bb8a1a5cd449872d8dd59152377fc86ffa419802baba0ed0a"
+        },
+        {
+          "path": "scripts/setup.sh",
+          "bytes": 315,
+          "sha256": "68592b458e285bacaf6862db4a6164e203994d1710e801df360e76f9a42259d6"
+        }
+      ]
+    },
+    {
+      "package": "04-ai-music-generation",
+      "source": "GitSkills",
+      "repository": "peparhugo/github-copilot-command-demo",
+      "skill_md_path": "skills/ai-music-generation/SKILL.md",
+      "revision": "b103cde41eb209130a98a66a66c111b0830aebb7",
+      "skill_md_git_blob": "00440dd66ab30a2d4405c6fb2cebd367cc2df44b",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 3480,
+          "sha256": "b5e203cfae25fabeedb325ed7c5c2e3154addacdbd322150ceab07b117bc6304"
+        }
+      ]
+    },
+    {
+      "package": "05-nutrient-document-processing",
+      "source": "GitSkills",
+      "repository": "ashutoshrathi0909-oss/everything-claude-code",
+      "skill_md_path": "docs/zh-CN/skills/nutrient-document-processing/SKILL.md",
+      "revision": "da4db99c94cf272d3341910bc8c8a26d2e6e6960",
+      "skill_md_git_blob": "005f054b0bab056f817601c4333561b675574f2a",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 5777,
+          "sha256": "65da4ae1ac29b97f2262d7a51a7b882ed8eee9e875ee338ff9196127802d2b41"
+        }
+      ]
+    },
+    {
+      "package": "06-dog-search",
+      "source": "ClawHub",
+      "owner": "goog",
+      "name": "dog-search",
+      "version": "1.0.2",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 2676,
+          "sha256": "20bc1650688ef0bacd6d3ff7707254dad4deda0f689a5392f17beebc6ae10a15"
+        },
+        {
+          "path": "scripts/search.py",
+          "bytes": 3893,
+          "sha256": "7d021544ad36ff952f882e44bb049a6cd45e3eb700be79c39cf9117db8621520"
+        }
+      ]
+    },
+    {
+      "package": "07-claw-orchestrator",
+      "source": "ClawHub",
+      "owner": "zenyang-x",
+      "name": "claw-orchestrator",
+      "version": "1.0.0",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 2705,
+          "sha256": "00ebf4090d51931426b589b55e09842c4967c58f079c4f33a931a4dee4fcb747"
+        },
+        {
+          "path": "claw_orch.py",
+          "bytes": 5095,
+          "sha256": "d99a0215b020652c356b2438440747b5f19a7841a7f7e6476e883570882f2aa0"
+        }
+      ]
+    },
+    {
+      "package": "08-dynamic",
+      "source": "GitSkills",
+      "repository": "David-Li0406/meta-skill-evloving",
+      "skill_md_path": "skill-flow/data/skills-refined-autoskill-36k/skillsmp/dynamic/SKILL.md",
+      "revision": "ca3a335628981df10c36e00cb9850df2c247ab9a",
+      "skill_md_git_blob": "00a8550f240b76e22fa54a34e2f79164a9a02c4d",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 8313,
+          "sha256": "6da041a6d518b7c5a2d0f2c0a26970959bec80a21fa5d011607c3b5de169db57"
+        }
+      ]
+    },
+    {
+      "package": "09-coder-hahomelabs",
+      "source": "GitSkills",
+      "repository": "MikeCheng1208/BattleTree",
+      "skill_md_path": ".agents/skills/coder-hahomelabs/SKILL.md",
+      "revision": "1873dd97cf01cefb8392e12f07945f50fc77e4db",
+      "skill_md_git_blob": "00d5302189c9169d9b067dd7e9e8fb0a38c5d9b2",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 9825,
+          "sha256": "63885b1ce5b78c258976919da70572447ff51ad56cc9e0683badefef2c296cc5"
+        }
+      ]
+    },
+    {
+      "package": "10-brainz-calendar-tool-free",
+      "source": "ClawHub",
+      "owner": "thcjp",
+      "name": "brainz-calendar-tool-free",
+      "version": "1.0.4",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 11416,
+          "sha256": "6e70fbca4d2284723a930a74ae2ae9c6b52da1c4a01f8e0a0d73632e9467bafe"
+        }
+      ]
+    },
+    {
+      "package": "11-llm-evaluate",
+      "source": "GitSkills",
+      "repository": "MikeCheng1208/BattleTree",
+      "skill_md_path": ".agents/skills/llm-evaluate/SKILL.md",
+      "revision": "1873dd97cf01cefb8392e12f07945f50fc77e4db",
+      "skill_md_git_blob": "008eb26682615befbd3e823e6f47b43a51e96dac",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 13222,
+          "sha256": "85a84c4045b857d13cea6545c033ee7e9e23b5b724b5bbc814ed9023629b6d75"
+        }
+      ]
+    },
+    {
+      "package": "13-budget-alert-claw",
+      "source": "ClawHub",
+      "owner": "tujinsama",
+      "name": "budget-alert-claw",
+      "version": "1.0.0",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 3977,
+          "sha256": "5be44c4f14cb4c1bc8e5b8bbeb5f61fd9f25011ce2b2785eb2833f8957215197"
+        },
+        {
+          "path": "references/anomaly-detection.md",
+          "bytes": 1404,
+          "sha256": "5e2e443190d7c4d8846e96f741bac58e959f7452af7d018a8b94c57fc40cc05c"
+        },
+        {
+          "path": "references/budget-rules.md",
+          "bytes": 1616,
+          "sha256": "46c74ca87dcaa22699f4d0108399a1d6285346a4af92003a926d25018fc0e4c2"
+        },
+        {
+          "path": "references/notification-templates.md",
+          "bytes": 1482,
+          "sha256": "c6208db131fc485d7101cb038d4eed95638222ac8315de521a18223c97d9edde"
+        },
+        {
+          "path": "scripts/budget-check.py",
+          "bytes": 7378,
+          "sha256": "371bdf0659168ab0c24fa4e7baa66a4f9fc50ddc225ce324db1f862250f9a0da"
+        }
+      ]
+    },
+    {
+      "package": "14-native-hubspot",
+      "source": "ClawHub",
+      "owner": "codeninja23",
+      "name": "native-hubspot",
+      "version": "1.0.1",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 3117,
+          "sha256": "28e285b5895b37bb54d821fd89234b78d6fded088652eec18b5a9fd51d1af963"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 3350,
+          "sha256": "491b60b0e3d4cfbd5beed5e232e02016eedccd5034e61129856d55cf7c9a1e5e"
+        },
+        {
+          "path": "scripts/hubspot_query.py",
+          "bytes": 11612,
+          "sha256": "6ebb3669c48479c8d361e62bf514b29722b78d6544b1f0047aafd4710a284596"
+        }
+      ]
+    },
+    {
+      "package": "15-openclaw-ticket-assistant",
+      "source": "ClawHub",
+      "owner": "mskmz",
+      "name": "openclaw-ticket-assistant",
+      "version": "1.0.0",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 2059,
+          "sha256": "567a0fd4c1413a059c401c66544874f1a1d0fa37b23a7e4c7822a85258e8b7c9"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 6294,
+          "sha256": "6f56ddb30086f8b8bfd9958242513f7c9d5b45c705bd97890a2ee94d5c7e9758"
+        },
+        {
+          "path": "references/login-guide.md",
+          "bytes": 3184,
+          "sha256": "dbc64204a49d277accd1af6a6ff8ed579599625552e3861e810f7f32b676983f"
+        },
+        {
+          "path": "resources/customers.json",
+          "bytes": 7238,
+          "sha256": "1439655474094d7b34bd3862a242bb93cb4845bec5b63bc37747b73c6b2b1b73"
+        }
+      ]
+    },
+    {
+      "package": "16-monad-development",
+      "source": "GitSkills",
+      "repository": "diegosouzapw/awesome-omni-skill",
+      "skill_md_path": "skills/development/monad-development-kbarbel640-del/SKILL.md",
+      "revision": "855f11bb282bfadf9aff24ca793630ffe217904a",
+      "skill_md_git_blob": "00836c24598fdf6f05d1ecac173ffd5c1339c8a7",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 8059,
+          "sha256": "812e2be9ea275f6b8bfe17c37b011722d69aad9471efaadb2c1e7542a55c5afa"
+        },
+        {
+          "path": "metadata.json",
+          "bytes": 1439,
+          "sha256": "890c10b4d117b534e1168a1119c3e0c0109559892789d105e3a5df73ab2fbc81"
+        }
+      ]
+    },
+    {
+      "package": "17-mobula",
+      "source": "ClawHub",
+      "owner": "flotapponnier",
+      "name": "mobula",
+      "version": "1.0.1",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 17030,
+          "sha256": "1b4ab55f670fad685b432aa72aa96b61782048347aa43ef335f680efc46e34e6"
+        }
+      ]
+    },
+    {
+      "package": "18-bybit-trade",
+      "source": "GitSkills",
+      "repository": "daviddme/claude-skills",
+      "skill_md_path": "bybit-trade/SKILL.md",
+      "revision": "1b2db40df7ccdea5cbe36ff07f985f1bfa341100",
+      "skill_md_git_blob": "01abc46afd212a3ba84574b493116ab13df6c50a",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 3157,
+          "sha256": "84a14131e61830492499acc9227969aa191d58a4abe0485a6d31e2f2e9dc6a5c"
+        },
+        {
+          "path": "trade.py",
+          "bytes": 16204,
+          "sha256": "2585f9e0f12a787de6d2a98a8a4464d2949d9c3a43ba6f01a32bda26582cf162"
+        }
+      ]
+    },
+    {
+      "package": "19-pilot-dev-team-assistants-setup",
+      "source": "ClawHub",
+      "owner": "teoslayer",
+      "name": "pilot-dev-team-assistants-setup",
+      "version": "1.0.0",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 4346,
+          "sha256": "ebb2130718b87e0165d55a081dd8b2755b27cfc1198d4a0788d6979c8f017496"
+        },
+        {
+          "path": "SKILL.md",
+          "bytes": 5118,
+          "sha256": "94fc225a34037278280b5e83d3885800105c4d5b3b98f2323e1d8e6ab6a12a39"
+        }
+      ]
+    },
+    {
+      "package": "20-receiving-code-review",
+      "source": "GitSkills",
+      "repository": "majiayu000/claude-skill-registry-data",
+      "skill_md_path": "quality/receiving-code-review-jarredkenny-agency-ai/SKILL.md",
+      "revision": "55794fadc954b7cbdabed759298a886955823009",
+      "skill_md_git_blob": "0035e6bdd47bfd6410d250ed100ea4cf9d44313f",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 6120,
+          "sha256": "241ea6c87bf95de160155fcc6d1b7ea623ca379e6c74a6338497cc427031d918"
+        },
+        {
+          "path": "metadata.json",
+          "bytes": 400,
+          "sha256": "cb85c166f16b56f930e5e5c779b168d160f3f7b1b1e324410c330bac799e6ce0"
+        }
+      ]
+    },
+    {
+      "package": "21-openmail",
+      "source": "ClawHub",
+      "owner": "armandokun",
+      "name": "openmail",
+      "version": "1.0.1",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "bytes": 5279,
+          "sha256": "9b096535260b237c7ca5b9085992cebad0c1f03fdc19bc7ee3c25b7a732d5330"
+        },
+        {
+          "path": "references/api.md",
+          "bytes": 3752,
+          "sha256": "815122b4e15d6bcb7cd68516921b727a6d4579257f60d3062868caa18f7d2cbc"
+        },
+        {
+          "path": "references/errors.md",
+          "bytes": 1866,
+          "sha256": "b4a46d1ba1252fbf8971e59c12b2eda033676a3aa9a8b031fafb3e77f2a18b23"
+        },
+        {
+          "path": "references/setup.md",
+          "bytes": 2165,
+          "sha256": "08cb5e02682134914f5843891c7a53789b7757f01b61c8fddbcca973acfba0a2"
+        }
+      ]
+    }
+  ],
+  "development": [
+    {
+      "source": "ClawHub",
+      "owner": "horacetu",
+      "name": "ddt-amap-auto-channel",
+      "version": "1.0.0",
+      "file_count": 1,
+      "bytes": 6658
+    },
+    {
+      "source": "ClawHub",
+      "owner": "kagura-agent",
+      "name": "openclaw-teleport",
+      "version": "0.3.2",
+      "file_count": 1,
+      "bytes": 2438
+    },
+    {
+      "source": "GitSkills",
+      "repository": "David-Li0406/meta-skill-evloving",
+      "skill_md_path": "skill-flow/data/skills-refined-autoskill-36k/skillsmp/bankr-x402-sdk-job-management/SKILL.md",
+      "revision": "ca3a335628981df10c36e00cb9850df2c247ab9a",
+      "skill_md_git_blob": "00d8215735833a905cbc89404108809018b0fc81",
+      "file_count": 1,
+      "bytes": 2888
+    },
+    {
+      "source": "ClawHub",
+      "owner": "wall-nut417",
+      "name": "trump-news",
+      "version": "1.0.0",
+      "file_count": 6,
+      "bytes": 22687
+    },
+    {
+      "source": "GitSkills",
+      "repository": "Boyapati13/octo",
+      "skill_md_path": "temp_ecc/ECC-main/skills/homelab-pihole-dns/SKILL.md",
+      "revision": "d25f49f345376fb46e114d3411718d109541a4a6",
+      "skill_md_git_blob": "0048749c33c953507d9d05ad6e436b104641d55e",
+      "file_count": 1,
+      "bytes": 9404
+    }
+  ]
+}
