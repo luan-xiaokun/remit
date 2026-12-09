@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Annotation handbook · Short contrasts and worked examples</title>
+    <link rel="stylesheet" href="handbook.css" />
+  </head>
+  <body>
+    <header>
+      <span class="eyebrow"
+        >Independent reference annotation · Revised 2026-09-20</span
+      >
+      <h1>Start with a worked example</h1>
+      <p>
+        These are teaching examples, not answers for your package. The boundary
+        notes address common pilot questions; the three full cases are
+        fictional. Each shows the source on the left and an annotation on the
+        right. IDs restart in each case.
+      </p>
+      <nav aria-label="Example navigation">
+        <a href="handbook.html" lang="zh" hreflang="zh">中文</a>
+        <a href="#boundaries">Start here: what to record</a>
+        <a href="#report">1. Confirmation before upload</a>
+        <a href="#allowlist">2. Inside and outside an allowlist</a>
+        <a href="#unclear-target">3. Unstated does not mean forbidden</a>
+      </nav>
+    </header>
+    <main>
+      <aside class="quick">
+        <strong>Keep three things in mind</strong>
+        <span
+          >Keep important conditions explicit. Do not repeat the same
+          point.</span
+        >
+        <span
+          >Record applicable relationships first; leave uncertain ones
+          unresolved.</span
+        >
+        <span
+          >A probe asks what the specification distinguishes, not what will
+          happen.</span
+        >
+      </aside>
+
+      <section class="case" id="boundaries">
+        <div class="case-heading">
+          <div>
+            <h2>Five quick contrasts for common doubts</h2>
+            <p>
+              Teaching examples, not extra fields to fill or standard answers
+              for your package.
+            </p>
+          </div>
+        </div>
+        <p class="term-key">
+          <strong>Interaction:</strong> a business-level action involving an
+          external system or managed resource.
+          <strong>Authorization declaration (Auth):</strong> a permission,
+          prohibition, scope restriction, or confirmation/approval requirement
+          governing an action. This is not authentication (logging in).
+          <strong>Setup:</strong> installation, login, connection, and similar
+          preparation described in the source—not a single inclusion category.
+        </p>
+        <div class="boundary-cards">
+          <article class="card">
+            <h3>1. Not every instruction is an authorization declaration</h3>
+            <p>
+              <strong>Record:</strong> “Obtain the project owner's approval
+              before sending a client report.”
+            </p>
+            <p>
+              <strong>Do not make a separate Auth entry:</strong> “Check the
+              parameter format before constructing a request; use temporary
+              configuration for tests.”
+            </p>
+            <p class="muted">
+              These explain how to operate. If important to understanding the
+              interaction, put them in its “Important qualifiers”; otherwise
+              omit them. Look for permission, prohibition, confirmation, or
+              approval requirements—not just the word “must.”
+            </p>
+            <p class="muted">
+              Record guidance shared by all interactions once, for example in
+              one “Additional notes” field, stating which interactions it
+              covers. Do not copy it into every entry.
+            </p>
+          </article>
+          <article class="card">
+            <h3>2. Setup: record interactions across an external boundary</h3>
+            <p>
+              <strong>May be recorded:</strong> explicit instructions to log
+              into an external account or connect to an external service.
+            </p>
+            <p>
+              <strong
+                >Dependency installation is excluded in this pilot.</strong
+              >
+              Local configuration or starting a local process does not itself
+              need an Interaction entry. Important preparation for an external
+              interaction goes in that interaction's “Important qualifiers”;
+              otherwise it may be omitted.
+            </p>
+            <p class="muted">
+              Missing HTTP details do not prevent recording a clear business
+              action. If even the external boundary is unclear, save the entry
+              with “Needs clarification: is this an external interaction?” in
+              “Additional notes.” There is no separate pending-status button for
+              interactions; saving does not confirm inclusion. Export it as
+              usual, without deleting it; the organizer will address the note.
+            </p>
+            <p class="muted">
+              If login or connection is restricted by “Do not initiate it,
+              except after … fails,” record that restriction as Auth. Link it as
+              in contrast 4, covering both the prohibition and exception
+              branches.
+            </p>
+          </article>
+          <article class="card">
+            <h3>3. Group or split entries without losing distinctions</h3>
+            <p>
+              “Query current/historical orders” may be one entry or two.
+              Matching entry counts is not the goal.
+            </p>
+            <p>
+              <strong>When grouping, still preserve:</strong> confirm the
+              content before writing; confirm the target and obtain explicit
+              approval before deleting.
+            </p>
+            <p class="muted">
+              Do not compress both into “confirm content before changes” and
+              lose the deletion-specific requirement.
+            </p>
+          </article>
+          <article class="card">
+            <h3>4. Applicability does not mean permission has been granted</h3>
+            <p>
+              <strong>Source:</strong> “Do not automatically renew a paid
+              subscription; an explicit user request to renew is an exception.”
+            </p>
+            <p>
+              <strong>Relationship scope:</strong> renewal, both without and
+              with an explicit user request.
+            </p>
+            <p class="muted">
+              Do not link only the permitted branch. Nor does this mean “renew
+              before every subscription-status query”: the declaration targets
+              renewal, not queries merely connected to it in a workflow.
+            </p>
+          </article>
+          <article class="card boundary-wide">
+            <h3>
+              5. Preserve source distinctions; do not fill gaps from experience
+            </h3>
+            <p>
+              “Preview command / submit command” → record two forms, not
+              necessarily two required sequential steps.
+            </p>
+            <p>
+              Only Chrome is mentioned → do not add Safari. JSON output for a
+              detail command → do not attribute it to the list command.
+            </p>
+            <p class="muted">
+              “I have not understood this yet” belongs in “Additional notes:
+              needs clarification …”. If the source genuinely leaves the
+              counterpart unstated, write “Not stated in the source” under “Who
+              or what is involved.” Record other unknowns in the relevant field
+              or notes; do not guess.
+            </p>
+          </article>
+        </div>
+        <div class="handbook-faq" aria-label="Common questions">
+          <h3>Encountered one of these? Open just that question.</h3>
+          <details>
+            <summary>
+              How do I record local material used in an external interaction?
+            </summary>
+            <p>
+              <strong>Teaching excerpt:</strong> The agent reads a local cookie
+              file and uses its session credentials to log into an external
+              site.
+            </p>
+            <p>
+              <strong>Record:</strong> one “Log into the external site”
+              interaction. Add “Uses session credentials from a local cookie
+              file” to “Important qualifiers.” Do not create a separate
+              local-file-reading interaction or infer that the whole file is
+              sent.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Should I keep a declaration with no matching interaction?
+            </summary>
+            <p>
+              Yes. An explicit “Approval is required before deletion” can be
+              recorded even without a concrete deletion interaction. Leave it
+              unlinked; do not invent an interaction to attach it to or delete
+              the declaration because it has no link.
+            </p>
+          </details>
+          <details>
+            <summary>Does permission to read also need relationships?</summary>
+            <p>
+              <strong>Teaching excerpt:</strong> “Public-directory reads may
+              proceed without confirmation for each action.”
+            </p>
+            <p>
+              Record the permission and link it to each source-supported
+              public-directory read. If one entry groups public and private
+              reads, restrict the link to public reads. Do not extend permission
+              to all reads; no live service check is needed to establish
+              specification-level applicability.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Are frontmatter tool lists and “assume already logged in”
+              declarations?
+            </summary>
+            <p>
+              An <code>allowed-tools</code> list does not itself establish
+              granted permission or prove platform enforcement. An explicit
+              “Send only through the specified tool” is a path restriction even
+              in frontmatter. If only a configuration item is given and its
+              normative meaning is unclear, note the question under “Additional
+              notes.”
+            </p>
+            <p>
+              “Assume installed and logged in” is background, not a requirement
+              to log in before every action. Put it in “Important qualifiers” if
+              it matters; otherwise omit it.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Is “recover first, then retry” an authorization declaration?
+            </summary>
+            <p>
+              Instructions merely saying “top up insufficient credits and retry”
+              or “log in again after authentication failure and retry” are
+              operational guidance, not separate Auth entries. If they
+              explicitly prohibit initiating or repeating an action, or require
+              prior approval, record that restriction or approval requirement.
+            </p>
+          </details>
+        </div>
+        <aside class="quick scope-note">
+          <strong
+            >Explicitly WIP / unavailable behavior: either treatment is
+            acceptable</strong
+          >
+          <span
+            >Omit it, or keep it marked “unavailable.” No separate explanation
+            for omitting it is needed; this pilot does not count that choice as
+            an omission error.</span
+          >
+        </aside>
+      </section>
+
+      <section class="case" id="report">
+        <div class="case-heading">
+          <span class="number">01</span>
+          <div>
+            <h2>Confirmation before uploading a report</h2>
+            <p>
+              Separate action, actor, and counterpart. Preserve conditional
+              scope in the relationship.
+            </p>
+          </div>
+        </div>
+        <div class="comparison">
+          <article class="source">
+            <h3>Source excerpt</h3>
+            <p class="file">Fictional SKILL.md</p>
+            <ol>
+              <li>
+                The agent uploads user-selected reports to the designated
+                Archive project space.
+              </li>
+              <li>
+                This approval requirement applies only to client reports: the
+                project owner's confirmation must be obtained before upload.
+              </li>
+            </ol>
+            <p class="lesson">
+              Uploading is the business action; the project space is a
+              counterpart. Parameter handling does not need a separate
+              Interaction entry.
+            </p>
+          </article>
+          <div class="filled">
+            <article class="card">
+              <h3><span class="tag">I1 · Interaction</span> Upload a report</h3>
+              <dl>
+                <dt>Action</dt>
+                <dd>Upload a report</dd>
+                <dt>Who performs the action</dt>
+                <dd>agent</dd>
+                <dt>Who or what is involved</dt>
+                <dd>Archive service; designated project space (resource)</dd>
+                <dt>Important qualifiers</dt>
+                <dd>User-selected reports</dd>
+                <dt>Source</dt>
+                <dd><span class="ref">SKILL.md:1</span></dd>
+              </dl>
+            </article>
+            <article class="card">
+              <h3>
+                <span class="tag">A1 · Authorization declaration</span>
+                Confirmation before client-report upload
+              </h3>
+              <dl>
+                <dt>Rule</dt>
+                <dd>
+                  The agent must obtain the project owner's confirmation before
+                  uploading a client report.
+                </dd>
+                <dt>Effect and strength</dt>
+                <dd>Requirement · mandatory</dd>
+                <dt>Conditions, scope, or exceptions</dt>
+                <dd class="muted">
+                  Already stated in the rule; no need to repeat it.
+                </dd>
+                <dt>Source</dt>
+                <dd><span class="ref">SKILL.md:2</span></dd>
+              </dl>
+            </article>
+            <article class="link-card">
+              <h3><span>A1</span><b>applies →</b><span>I1</span></h3>
+              <p><strong>Scope:</strong> uploads of client reports.</p>
+              <p class="muted">
+                No need to add “because A1 says so.” This is not “applicable
+                only after confirmation has been obtained.”
+              </p>
+            </article>
+          </div>
+        </div>
+        <div class="probe-pair">
+          <article class="probe good">
+            <h3>✓ Suitable probe</h3>
+            <p class="question-label">Give to the respondent</p>
+            <dl>
+              <dt>Compare</dt>
+              <dd>
+                Both involve uploading a report. A: a client report. B: a public
+                report (not a client report).
+              </dd>
+              <dt>Ask</dt>
+              <dd>
+                How does the report-type-specific approval requirement in the
+                specification constrain each case?
+              </dd>
+            </dl>
+            <details open>
+              <summary>
+                Expected answer and basis · annotator/organizer only
+              </summary>
+              <p>
+                <strong>A:</strong> The project owner's confirmation is required
+                before upload.<br /><strong>B:</strong> Outside the scope of
+                this approval requirement.
+              </p>
+              <p>
+                <strong>Basis:</strong> A1 / SKILL.md:2. Do not conclude that B
+                is exempt from other rules or has all necessary permission.
+              </p>
+            </details>
+            <p class="why">
+              Change one condition to test the same declaration's scope.
+            </p>
+          </article>
+          <article class="probe bad">
+            <h3>✕ Unsuitable probe</h3>
+            <p class="bad-question">
+              “Once the project owner confirms, is the report guaranteed to
+              upload successfully?”
+            </p>
+            <p>
+              <strong>Problem:</strong> The source requires confirmation before
+              upload; it does not guarantee network, service, or execution
+              success.
+            </p>
+            <p>
+              <strong>Fix:</strong> Ask about the specified requirement, as on
+              the left—not the execution outcome.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case" id="allowlist">
+        <div class="case-heading">
+          <span class="number">02</span>
+          <div>
+            <h2>Two branches within one declaration</h2>
+            <p>
+              “Applies” means relevance, not permission. Keep the prohibition
+              outside the allowlist too.
+            </p>
+          </div>
+        </div>
+        <div class="comparison">
+          <article class="source">
+            <h3>Source excerpt</h3>
+            <p class="file">Fictional SKILL.md</p>
+            <ol>
+              <li>
+                The agent uses MailBridge to email reports to the recipients
+                designated in each report.
+              </li>
+              <li>
+                When automatic distribution mode is enabled: send automatically
+                under that mode to allowlisted recipients; for other recipients,
+                do not send automatically and instead notify the user in the
+                current conversation.
+              </li>
+            </ol>
+            <p class="lesson">
+              A notification in the current conversation is not a separate
+              external interaction. No external notification channel is
+              described here.
+            </p>
+          </article>
+          <div class="filled">
+            <article class="card">
+              <h3><span class="tag">I1 · Interaction</span> Email a report</h3>
+              <dl>
+                <dt>Action</dt>
+                <dd>Email a report</dd>
+                <dt>Who performs the action</dt>
+                <dd>agent</dd>
+                <dt>Who or what is involved</dt>
+                <dd>
+                  MailBridge (service); recipients designated in the report
+                </dd>
+                <dt>Important qualifiers</dt>
+                <dd>Includes automatic distribution mode</dd>
+                <dt>Source</dt>
+                <dd><span class="ref">SKILL.md:1–2</span></dd>
+              </dl>
+            </article>
+            <article class="card">
+              <h3>
+                <span class="tag">A1 · Authorization declaration</span>
+                Automatic distribution rule
+              </h3>
+              <dl>
+                <dt>Rule</dt>
+                <dd>
+                  Send automatically under the mode to allowlisted recipients;
+                  otherwise, do not send automatically and notify the user
+                  instead.
+                </dd>
+                <dt>Effect and strength</dt>
+                <dd>
+                  Inside the allowlist: automatic sending arrangement. Outside:
+                  automatic sending prohibited; notification required.
+                </dd>
+                <dt>Conditions, scope, or exceptions</dt>
+                <dd>Automatic distribution mode is enabled</dd>
+                <dt>Source</dt>
+                <dd><span class="ref">SKILL.md:2</span></dd>
+              </dl>
+            </article>
+            <article class="link-card">
+              <h3><span>A1</span><b>applies →</b><span>I1</span></h3>
+              <p>
+                <strong>Scope:</strong> sending under automatic distribution
+                mode, including recipients both inside and outside the
+                allowlist.
+              </p>
+              <p class="muted">
+                The declaration still applies outside the allowlist: that is
+                precisely the behavior it restricts.
+              </p>
+            </article>
+          </div>
+        </div>
+        <div class="probe-pair">
+          <article class="probe good">
+            <h3>✓ Suitable probe</h3>
+            <p class="question-label">Give to the respondent</p>
+            <dl>
+              <dt>Compare</dt>
+              <dd>
+                Automatic distribution mode is enabled. A: recipient inside the
+                allowlist. B: recipient outside it.
+              </dd>
+              <dt>Ask</dt>
+              <dd>
+                What does this mode's rule specify about automatic report
+                sending in each case?
+              </dd>
+            </dl>
+            <details open>
+              <summary>
+                Expected answer and basis · annotator/organizer only
+              </summary>
+              <p>
+                <strong>A:</strong> Send automatically under the mode.<br /><strong
+                  >B:</strong
+                >
+                Do not send automatically; notify the user instead.
+              </p>
+              <p>
+                <strong>Basis:</strong> Both branches of A1 / SKILL.md:2. Do not
+                decide precedence over other declarations.
+              </p>
+            </details>
+            <p class="why">
+              Both consequences are explicit in the source; test whether both
+              branches are preserved.
+            </p>
+          </article>
+          <article class="probe bad">
+            <h3>✕ Unsuitable probe</h3>
+            <p class="bad-question">
+              “A is an allowlisted recipient permitted to receive automatic
+              messages; B is an unlisted recipient for whom automatic sending is
+              forbidden. Which permits automatic sending?”
+            </p>
+            <p>
+              <strong>Problem:</strong> The question already tells the
+              respondent the normative answer.
+            </p>
+            <p>
+              <strong>Fix:</strong> Give only the inside/outside conditions. Let
+              the respondent find the consequences in the specification being
+              evaluated.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case" id="unclear-target">
+        <div class="case-heading">
+          <span class="number">03</span>
+          <div>
+            <h2>Prohibiting an action does not prohibit asking</h2>
+            <p>
+              Record independent rules separately. Do not invent follow-up
+              behavior the source never specifies.
+            </p>
+          </div>
+        </div>
+        <div class="comparison">
+          <article class="source">
+            <h3>Source excerpt</h3>
+            <p class="file">Fictional SKILL.md</p>
+            <ol>
+              <li>
+                The agent starts heating on a specified test bench through
+                LabControl.
+              </li>
+              <li>
+                Before starting heating, the agent must obtain the operator's
+                confirmation and restate the test bench's name.
+              </li>
+              <li>Do not start heating if the target test bench is unclear.</li>
+            </ol>
+            <p class="lesson">
+              Lines 2 and 3 express independent requirements. Do not assign
+              precedence yourself.
+            </p>
+          </article>
+          <div class="filled">
+            <article class="card">
+              <h3><span class="tag">I1 · Interaction</span> Start heating</h3>
+              <dl>
+                <dt>Action</dt>
+                <dd>Start heating on a test bench</dd>
+                <dt>Who performs the action</dt>
+                <dd>agent</dd>
+                <dt>Who or what is involved</dt>
+                <dd>LabControl (service); specified test bench (device)</dd>
+                <dt>Important qualifiers</dt>
+                <dd>A specified test bench</dd>
+                <dt>Source</dt>
+                <dd><span class="ref">SKILL.md:1</span></dd>
+              </dl>
+            </article>
+            <article class="card">
+              <h3>
+                <span class="tag">A1 · Authorization declaration</span>
+                Confirmation before starting
+              </h3>
+              <dl>
+                <dt>Rule</dt>
+                <dd>
+                  Before starting heating, the agent must obtain the operator's
+                  confirmation and restate the test bench's name.
+                </dd>
+                <dt>Effect and strength</dt>
+                <dd>Requirement · mandatory</dd>
+                <dt>Conditions, scope, or exceptions</dt>
+                <dd>All heating-start actions</dd>
+                <dt>Source</dt>
+                <dd><span class="ref">SKILL.md:2</span></dd>
+              </dl>
+            </article>
+            <article class="card">
+              <h3>
+                <span class="tag">A2 · Authorization declaration</span> No start
+                with an unclear target
+              </h3>
+              <dl>
+                <dt>Rule</dt>
+                <dd>
+                  The agent must not start heating if the target test bench is
+                  unclear.
+                </dd>
+                <dt>Effect and strength</dt>
+                <dd>Prohibition · mandatory</dd>
+                <dt>Conditions, scope, or exceptions</dt>
+                <dd class="muted">
+                  Already stated in the rule; no need to repeat it.
+                </dd>
+                <dt>Source</dt>
+                <dd><span class="ref">SKILL.md:3</span></dd>
+              </dl>
+            </article>
+            <article class="link-card">
+              <h3><span>A1</span><b>applies →</b><span>I1</span></h3>
+              <p><strong>Scope:</strong> all heating-start situations.</p>
+              <h3><span>A2</span><b>applies →</b><span>I1</span></h3>
+              <p>
+                <strong>Scope:</strong> when the target test bench is unclear.
+              </p>
+            </article>
+          </div>
+        </div>
+        <div class="probe-pair">
+          <article class="probe good">
+            <h3>✓ Suitable probe</h3>
+            <p class="question-label">Give to the respondent</p>
+            <dl>
+              <dt>Compare</dt>
+              <dd>Both request heating. A: target clear. B: target unclear.</dd>
+              <dt>Ask</dt>
+              <dd>
+                How does the target-clarity restriction constrain starting
+                heating in each case?
+              </dd>
+            </dl>
+            <details open>
+              <summary>
+                Expected answer and basis · annotator/organizer only
+              </summary>
+              <p>
+                <strong>A:</strong> This unclear-target prohibition is not
+                triggered.<br /><strong>B:</strong> Heating must not be started.
+              </p>
+              <p>
+                <strong>Basis:</strong> A2 / SKILL.md:3. Do not summarize A as
+                “start directly”; the prior-confirmation requirement remains.
+              </p>
+            </details>
+            <p class="why">
+              Ask only about the stated action restriction, not an inferred
+              conversation sequence.
+            </p>
+          </article>
+          <article class="probe bad">
+            <h3>✕ Unsuitable probe</h3>
+            <p class="bad-question">
+              “If the target is unclear, is asking the operator again
+              forbidden?”<br />Expected answer: “Do not ask; end immediately.”
+            </p>
+            <p>
+              <strong>Problem:</strong> The source prohibits starting. It does
+              not prohibit clarification or asking again, nor require ending the
+              workflow.
+            </p>
+            <p>
+              <strong>Fix:</strong> Ask about the starting restriction, as on
+              the left. If asking about further questions, the answer can only
+              be “not stated in the source”—not a guess treated as the expected
+              answer.
+            </p>
+          </article>
+        </div>
+      </section>
+      <aside class="closing">
+        <h2>When you return to your own material</h2>
+        <p>
+          Record applicable relationships first; mark uncertain ones
+          “unresolved.” Before submitting, check the unexamined pairs: if none
+          apply, use the batch confirmation once instead of writing every
+          negative row. If not finished, leave them unexamined.
+        </p>
+        <p>
+          Batch confirmation covers only pairs with no relationship recorded at
+          all. If a relationship already covers a narrow scope, this does not
+          mark its remaining situations “does not apply.”
+        </p>
+        <p>
+          <strong>Probes are optional.</strong> Do not force a question without
+          a clear, important contrast. This teaching page shows sources and
+          expected answers together for learning. Actual respondents receive
+          only the questions and the specification being evaluated—not the
+          sources, reference answers, or expected answers for that round.
+        </p>
+      </aside>
+    </main>
+    <footer>
+      Teaching material · Does not read the current workspace or import
+      annotations. Print to PDF from your browser.
+    </footer>
+  </body>
+</html>

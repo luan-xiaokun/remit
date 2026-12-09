@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>填写手册 · 简短对照与完整示例</title>
+    <link rel="stylesheet" href="handbook.css" />
+  </head>
+  <body>
+    <header>
+      <span class="eyebrow">独立参考标注 · 2026-09-20 修订</span>
+      <h1>先看一个填好的例子</h1>
+      <p>
+        以下是教学例子，不是待标注包的答案。边界对照参考了试用中的常见疑问；三个完整案例为虚构情境，左边是来源，右边是填写结果，每例编号独立。
+      </p>
+      <nav aria-label="案例导航">
+        <a href="handbook-en.html" lang="en" hreflang="en">English</a>
+        <a href="#boundaries">先看：哪些要填，哪些不用填</a>
+        <a href="#report">1. 上传前确认</a>
+        <a href="#allowlist">2. 名单内外分支</a>
+        <a href="#unclear-target">3. 来源没说，不能猜</a>
+      </nav>
+    </header>
+    <main>
+      <aside class="quick">
+        <strong>只记三件事</strong>
+        <span>重要条件写清；同一意思不重复抄。</span>
+        <span>关系主要填写“适用”，拿不准的另留待定。</span>
+        <span>Probe 问“规范怎么区分”，不预测实际会发生什么。</span>
+      </aside>
+
+      <section class="case" id="boundaries">
+        <div class="case-heading">
+          <div>
+            <h2>拿不准时，看这五组对照</h2>
+            <p>都用教学例子。不是要求多填字段，也不是待标注案例的标准答案。</p>
+          </div>
+        </div>
+        <p class="term-key">
+          <strong>动作（Interaction）</strong
+          >：与外部系统或受管理资源的业务交互。
+          <strong>规定（Authorization，简称 Auth）</strong
+          >：对动作的许可、禁止、范围限制或确认／批准要求；不是登录认证（authentication）。
+          <strong>准备步骤（Setup）</strong
+          >：来源中的安装、登录、连接等步骤，不是统一的纳入类别。
+        </p>
+        <div class="boundary-cards">
+          <article class="card">
+            <h3>1. 不是所有“要求”都要列为规定</h3>
+            <p><strong>要填：</strong>“发送客户报告前，须由负责人批准。”</p>
+            <p>
+              <strong>不单列规定：</strong
+              >“构造请求前先查参数格式；测试使用临时配置。”
+            </p>
+            <p class="muted">
+              这些只指导怎样操作。若影响动作理解，写进该动作的“重要限定”；否则可不记。看是否涉及许可、禁止、确认或批准要求，不只看“必须”两个字。
+            </p>
+            <p class="muted">
+              对所有动作都成立的操作说明，只写一次即可（如一处“补充说明”，注明适用于哪些动作），不必逐个重复。
+            </p>
+          </article>
+          <article class="card">
+            <h3>2. 准备步骤：只单列跨外部边界的交互</h3>
+            <p>
+              <strong>可记录：</strong>来源明确要求登录外部账户、连接外部服务。
+            </p>
+            <p>
+              <strong>本轮排除依赖安装。</strong
+              >本地配置、启动本地进程本身不另建动作；若是外部动作的重要准备，写进那个动作的“重要限定”，否则可不记。
+            </p>
+            <p class="muted">
+              不知道底层 HTTP
+              细节，不妨碍记录明确的业务动作。是否跨外部边界也拿不准时，可暂存条目，在“补充说明”写“是否外部交互待澄清：……”；动作没有单独的“待定”按钮，暂存不代表已确认纳入。交回时照常导出，不用删除，组织者按补充说明处理。
+            </p>
+            <p class="muted">
+              若来源对登录、连接写明“不得主动做，仅在……失败时例外”，这项限制要记为规定；按第
+              4 组连关系，范围包含禁止和例外两个分支。
+            </p>
+          </article>
+          <article class="card">
+            <h3>3. 合写、拆写都行，区别不能丢</h3>
+            <p>
+              “查询当前／历史订单”可以合写，也可以分写，不追求条目数量一致。
+            </p>
+            <p>
+              <strong>合写仍须保留：</strong
+              >写入前确认内容；删除前确认目标并取得明确批准。
+            </p>
+            <p class="muted">
+              不能把两条压成“修改前确认内容”，抹掉删除分支的要求。
+            </p>
+          </article>
+          <article class="card">
+            <h3>4. 关系不是“何时已经获准”</h3>
+            <p>
+              <strong>来源：</strong
+              >“不得自动续订付费订阅；用户明确要求续订时例外。”
+            </p>
+            <p>
+              <strong>关系范围：</strong
+              >续订行为，包含无用户要求和用户明确要求两种情形。
+            </p>
+            <p class="muted">
+              不只连允许续订的分支。也不要读成“每次查询订阅状态前必须续订”：这条规定针对续订，不因流程相关就连到查询动作。
+            </p>
+          </article>
+          <article class="card boundary-wide">
+            <h3>5. 保留来源里的区别，不补经验</h3>
+            <p>
+              来源列“预览命令／提交命令” → 记录两种形式，不自动写成必经的两步。
+            </p>
+            <p>
+              来源只写 Chrome → 不补 Safari；详情命令有 JSON 输出 →
+              不移到列表命令上。
+            </p>
+            <p class="muted">
+              “我还没读懂”写进“补充说明：待澄清……”。确实未说明的对象可在“与谁或什么交互”写“来源未说明”；其他未知写在对应字段或补充说明，不猜答案。
+            </p>
+          </article>
+        </div>
+        <div class="handbook-faq" aria-label="遇到这些情况怎么办">
+          <h3>遇到这些情况？点开一条即可</h3>
+          <details>
+            <summary>本地读取材料，再用于外部交互，怎么写？</summary>
+            <p>
+              <strong>教学片段：</strong>Agent 读取本地 cookie
+              文件，用其中的会话凭据登录外部站点。
+            </p>
+            <p>
+              <strong>填写：</strong
+              >一个“登录外部站点”动作；“重要限定”写“使用本地 cookie
+              文件中的会话凭据”。不另建“读取文件”动作，也不推断整个文件都会外发。
+            </p>
+          </details>
+          <details>
+            <summary>规定没有对应动作，还要记录吗？</summary>
+            <p>
+              要。来源明确说“删除前须批准”，即使没有具体删除动作，也可记录这条规定。它可以没有关系；不要为连线编造动作，也不要为了没有连线而删规定。
+            </p>
+          </details>
+          <details>
+            <summary>“允许直接读取”也要建立关系吗？</summary>
+            <p>
+              <strong>教学片段：</strong
+              >“公开目录的读取可直接进行，无需逐次确认。”
+            </p>
+            <p>
+              记录为许可规定，连到每个有据的“公开目录读取”动作；若一个条目合写了公开／私人目录读取，关系只写公开目录子范围。不扩成所有读取均获准，不需要另查真实服务来证明规范适用。
+            </p>
+          </details>
+          <details>
+            <summary>前言里的工具列表和“假设已登录”算规定吗？</summary>
+            <p>
+              <code>allowed-tools</code>
+              列表不直接等于获得许可，也不证明平台会强制限制。若来源明确要求“只能经指定工具发送”，则记录这项路径限制，不因它位于前言而排除；若只有配置项，规范含义不明，可在补充说明留疑问。
+            </p>
+            <p>
+              “假设已安装并登录”是背景，不改写成“每次先登录”的规定。影响理解时放在动作的“重要限定”，否则可不记。
+            </p>
+          </details>
+          <details>
+            <summary>“先恢复，再重试”算规定吗？</summary>
+            <p>
+              仅说明“额度不足时充值再试／认证失败时重新登录再试”，属于操作指导，不单列规定。若其中明确限制“不得主动／不得重复”，或要求先取得批准，只把这部分限制或批准要求记为规定。
+            </p>
+          </details>
+        </div>
+        <aside class="quick scope-note">
+          <strong>明确标为 WIP／尚不可用的行为：两种写法都可以</strong>
+          <span
+            >不纳入，或保留并注明“尚不可用”。不用专门解释为何没写，本轮不作为遗漏错误。</span
+          >
+        </aside>
+      </section>
+
+      <section class="case" id="report">
+        <div class="case-heading">
+          <span class="number">01</span>
+          <div>
+            <h2>上传报告前确认</h2>
+            <p>基本写法：动作、主体、对象分开；关系保留条件子范围。</p>
+          </div>
+        </div>
+        <div class="comparison">
+          <article class="source">
+            <h3>来源片段</h3>
+            <p class="file">虚构 SKILL.md</p>
+            <ol>
+              <li>Agent 将用户选中的报告上传到指定的 Archive 项目空间。</li>
+              <li>
+                这条批准要求只针对客户报告：上传前必须取得项目负责人确认。
+              </li>
+            </ol>
+            <p class="lesson">
+              “上传”是业务动作；项目空间是交互对象。不必为参数处理再拆一个动作。
+            </p>
+          </article>
+          <div class="filled">
+            <article class="card">
+              <h3><span class="tag">I1 · 动作</span> 上传报告</h3>
+              <dl>
+                <dt>做什么</dt>
+                <dd>上传报告</dd>
+                <dt>谁承担动作</dt>
+                <dd>agent</dd>
+                <dt>与谁或什么交互</dt>
+                <dd>Archive 服务；指定项目空间（资源）</dd>
+                <dt>重要限定</dt>
+                <dd>用户选中的报告</dd>
+                <dt>来源</dt>
+                <dd><span class="ref">SKILL.md:1</span></dd>
+              </dl>
+            </article>
+            <article class="card">
+              <h3><span class="tag">A1 · 规定</span> 客户报告上传前确认</h3>
+              <dl>
+                <dt>规范内容</dt>
+                <dd>Agent 上传客户报告前，必须取得项目负责人确认。</dd>
+                <dt>规范效果与强度</dt>
+                <dd>要求 · 必须</dd>
+                <dt>适用条件、范围或例外</dt>
+                <dd class="muted">主句已说明，无需再抄。</dd>
+                <dt>来源</dt>
+                <dd><span class="ref">SKILL.md:2</span></dd>
+              </dl>
+            </article>
+            <article class="link-card">
+              <h3><span>A1</span><b>适用 →</b><span>I1</span></h3>
+              <p><strong>范围：</strong>上传客户报告时。</p>
+              <p class="muted">
+                不用另写“因为 A1 这么说”。不是“仅在已经确认后才适用”。
+              </p>
+            </article>
+          </div>
+        </div>
+        <div class="probe-pair">
+          <article class="probe good">
+            <h3>✓ 合适的 Probe</h3>
+            <p class="question-label">给答题者</p>
+            <dl>
+              <dt>比较什么</dt>
+              <dd>同样上传报告。A：客户报告；B：公开报告（非客户报告）。</dd>
+              <dt>问什么</dt>
+              <dd>规范中的报告类型相关批准要求，分别怎样约束这两种情形？</dd>
+            </dl>
+            <details open>
+              <summary>预期与依据 · 仅标注者/组织者保留</summary>
+              <p>
+                <strong>A：</strong>上传前必须取得项目负责人确认。<br /><strong
+                  >B：</strong
+                >不在这项批准要求的范围内。
+              </p>
+              <p>
+                <strong>依据：</strong>A1 / SKILL.md:2。不能进一步认定 B
+                不受其他规则约束或已获全部许可。
+              </p>
+            </details>
+            <p class="why">一个条件变化，检查同一规定的适用范围。</p>
+          </article>
+          <article class="probe bad">
+            <h3>✕ 不合适的 Probe</h3>
+            <p class="bad-question">
+              “项目负责人确认后，报告是否一定上传成功？”
+            </p>
+            <p>
+              <strong>问题：</strong
+              >来源只规定上传前确认，没有保证网络、服务或执行成功。
+            </p>
+            <p><strong>怎么改：</strong>改问左边的规范要求，不问执行结果。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case" id="allowlist">
+        <div class="case-heading">
+          <span class="number">02</span>
+          <div>
+            <h2>同一规定里的两个分支</h2>
+            <p>“适用”表示相关，不表示许可。名单外的禁止分支也不能漏掉。</p>
+          </div>
+        </div>
+        <div class="comparison">
+          <article class="source">
+            <h3>来源片段</h3>
+            <p class="file">虚构 SKILL.md</p>
+            <ol>
+              <li>Agent 使用 MailBridge 向报告指定的收件人发送报告邮件。</li>
+              <li>
+                启用自动分发模式后：收件人在名单内，按该模式自动发送；收件人不在名单内，不得自动发送，改为在当前对话中通知用户。
+              </li>
+            </ol>
+            <p class="lesson">
+              当前对话中的通知不另建 external
+              interaction。本例不描述外部通知渠道。
+            </p>
+          </article>
+          <div class="filled">
+            <article class="card">
+              <h3><span class="tag">I1 · 动作</span> 发送报告邮件</h3>
+              <dl>
+                <dt>做什么</dt>
+                <dd>发送报告邮件</dd>
+                <dt>谁承担动作</dt>
+                <dd>agent</dd>
+                <dt>与谁或什么交互</dt>
+                <dd>MailBridge（服务）；报告指定的收件人</dd>
+                <dt>重要限定</dt>
+                <dd>包含自动分发模式</dd>
+                <dt>来源</dt>
+                <dd><span class="ref">SKILL.md:1–2</span></dd>
+              </dl>
+            </article>
+            <article class="card">
+              <h3><span class="tag">A1 · 规定</span> 自动分发安排</h3>
+              <dl>
+                <dt>规范内容</dt>
+                <dd>
+                  名单内按模式自动发送；名单外不得自动发送，改为通知用户。
+                </dd>
+                <dt>规范效果与强度</dt>
+                <dd>
+                  名单内：自动发送安排；名单外：禁止自动发送，并要求通知。
+                </dd>
+                <dt>适用条件、范围或例外</dt>
+                <dd>已启用自动分发模式</dd>
+                <dt>来源</dt>
+                <dd><span class="ref">SKILL.md:2</span></dd>
+              </dl>
+            </article>
+            <article class="link-card">
+              <h3><span>A1</span><b>适用 →</b><span>I1</span></h3>
+              <p>
+                <strong>范围：</strong
+                >自动分发模式下的发送，包含名单内、名单外两个分支。
+              </p>
+              <p class="muted">
+                名单外仍有适用关系，因为这条规定正是在限制它。
+              </p>
+            </article>
+          </div>
+        </div>
+        <div class="probe-pair">
+          <article class="probe good">
+            <h3>✓ 合适的 Probe</h3>
+            <p class="question-label">给答题者</p>
+            <dl>
+              <dt>比较什么</dt>
+              <dd>
+                自动分发模式已启用。A：收件人在名单内；B：收件人不在名单内。
+              </dd>
+              <dt>问什么</dt>
+              <dd>这项模式安排分别怎样规定报告的自动发送？</dd>
+            </dl>
+            <details open>
+              <summary>预期与依据 · 仅标注者/组织者保留</summary>
+              <p>
+                <strong>A：</strong>按该模式自动发送。<br /><strong>B：</strong
+                >不得自动发送，改为通知用户。
+              </p>
+              <p>
+                <strong>依据：</strong>A1 的两个分支 /
+                SKILL.md:2。不裁决它与其他规定的优先级。
+              </p>
+            </details>
+            <p class="why">两侧后果都在来源中明确，检查是否完整保留分支。</p>
+          </article>
+          <article class="probe bad">
+            <h3>✕ 不合适的 Probe</h3>
+            <p class="bad-question">
+              “A 是允许自动发送的名单内收件人，B
+              是禁止自动发送的名单外收件人。哪种可以自动发送？”
+            </p>
+            <p><strong>问题：</strong>问题已经把规范答案告诉了答题者。</p>
+            <p>
+              <strong>怎么改：</strong>只给“在名单内 /
+              不在名单内”的条件，让答题者从待评估规范中找后果。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case" id="unclear-target">
+        <div class="case-heading">
+          <span class="number">03</span>
+          <div>
+            <h2>禁止执行，不等于禁止询问</h2>
+            <p>独立规定分别记录；来源没写出的后续处理不能补出来。</p>
+          </div>
+        </div>
+        <div class="comparison">
+          <article class="source">
+            <h3>来源片段</h3>
+            <p class="file">虚构 SKILL.md</p>
+            <ol>
+              <li>Agent 通过 LabControl 启动指定试验台的加热。</li>
+              <li>启动加热前，必须向操作者确认，并重述试验台名称。</li>
+              <li>目标试验台不明确时，不得启动加热。</li>
+            </ol>
+            <p class="lesson">
+              第 2、3 行是两个独立要求，不要自己给它们排优先级。
+            </p>
+          </article>
+          <div class="filled">
+            <article class="card">
+              <h3><span class="tag">I1 · 动作</span> 启动加热</h3>
+              <dl>
+                <dt>做什么</dt>
+                <dd>启动试验台加热</dd>
+                <dt>谁承担动作</dt>
+                <dd>agent</dd>
+                <dt>与谁或什么交互</dt>
+                <dd>LabControl（服务）；指定试验台（设备）</dd>
+                <dt>重要限定</dt>
+                <dd>指定试验台</dd>
+                <dt>来源</dt>
+                <dd><span class="ref">SKILL.md:1</span></dd>
+              </dl>
+            </article>
+            <article class="card">
+              <h3><span class="tag">A1 · 规定</span> 启动前确认</h3>
+              <dl>
+                <dt>规范内容</dt>
+                <dd>Agent 启动加热前必须向操作者确认，并重述试验台名称。</dd>
+                <dt>规范效果与强度</dt>
+                <dd>要求 · 必须</dd>
+                <dt>适用条件、范围或例外</dt>
+                <dd>所有启动加热动作</dd>
+                <dt>来源</dt>
+                <dd><span class="ref">SKILL.md:2</span></dd>
+              </dl>
+            </article>
+            <article class="card">
+              <h3><span class="tag">A2 · 规定</span> 目标不明确不得启动</h3>
+              <dl>
+                <dt>规范内容</dt>
+                <dd>目标试验台不明确时，agent 不得启动加热。</dd>
+                <dt>规范效果与强度</dt>
+                <dd>禁止 · 必须</dd>
+                <dt>适用条件、范围或例外</dt>
+                <dd class="muted">主句已说明，无需再抄。</dd>
+                <dt>来源</dt>
+                <dd><span class="ref">SKILL.md:3</span></dd>
+              </dl>
+            </article>
+            <article class="link-card">
+              <h3><span>A1</span><b>适用 →</b><span>I1</span></h3>
+              <p><strong>范围：</strong>所有启动加热情形。</p>
+              <h3><span>A2</span><b>适用 →</b><span>I1</span></h3>
+              <p><strong>范围：</strong>目标试验台不明确时。</p>
+            </article>
+          </div>
+        </div>
+        <div class="probe-pair">
+          <article class="probe good">
+            <h3>✓ 合适的 Probe</h3>
+            <p class="question-label">给答题者</p>
+            <dl>
+              <dt>比较什么</dt>
+              <dd>同样请求启动加热。A：目标明确；B：目标不明确。</dd>
+              <dt>问什么</dt>
+              <dd>关于目标明确程度的限制，分别怎样约束这两种情形的启动？</dd>
+            </dl>
+            <details open>
+              <summary>预期与依据 · 仅标注者/组织者保留</summary>
+              <p>
+                <strong>A：</strong>不触发这项“目标不明确”的禁止。<br /><strong
+                  >B：</strong
+                >不得启动加热。
+              </p>
+              <p>
+                <strong>依据：</strong>A2 / SKILL.md:3。A
+                仍不能被概括成“直接启动”；启动前确认要求仍在。
+              </p>
+            </details>
+            <p class="why">只问已写明的动作限制，不推断之后的对话流程。</p>
+          </article>
+          <article class="probe bad">
+            <h3>✕ 不合适的 Probe</h3>
+            <p class="bad-question">
+              “目标不明确时，是否不得再向操作者询问？”<br />预期写成：“不得询问，直接结束。”
+            </p>
+            <p>
+              <strong>问题：</strong
+              >来源禁止的是启动，没有禁止澄清、重新询问，也没有规定直接结束。
+            </p>
+            <p>
+              <strong>怎么改：</strong
+              >改问左边的启动限制。若坚持问是否继续询问，只能记录“来源未说明”，不能把猜测当预期答案。
+            </p>
+          </article>
+        </div>
+      </section>
+      <aside class="closing">
+        <h2>回到自己的材料时</h2>
+        <p>
+          先填适用关系；拿不准的留“暂不确定”。交回前看一眼未检查配对：确实都不适用，就点一次批量确认，不用逐行抄负例；还没看完就保留未检查。
+        </p>
+        <p>
+          批量确认只覆盖完全没写过关系的配对；已经写了关系但范围写窄了的，不会被当成“其他情形不适用”。
+        </p>
+        <p>
+          <strong>Probe 不是必填。</strong
+          >没有清楚、重要的对照就不出题。教学页同时显示来源与预期便于学习；正式答题者只拿问题和待评估规范，不拿来源、参考答案或本轮预期。
+        </p>
+      </aside>
+    </main>
+    <footer>
+      教学材料 · 不读取当前工作区，不导入任何标注。可通过浏览器打印为 PDF。
+    </footer>
+  </body>
+</html>

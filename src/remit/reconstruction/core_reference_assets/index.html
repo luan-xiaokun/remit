@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>独立标注 · 核心参考</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <span class="eyebrow">SOURCE → YOUR REFERENCE</span>
+        <h1>独立标注</h1>
+      </div>
+      <div class="header-right">
+        <a href="/handbook.html" target="_blank" rel="noopener">填写手册</a>
+        <span id="workspace-label"></span><button id="export">导出记录</button>
+      </div>
+    </header>
+    <div id="message" role="status" aria-live="polite"></div>
+    <div id="restore-banner" hidden>
+      有一份未提交的浏览器草稿。<button id="restore">恢复草稿</button
+      ><button id="discard-draft">丢弃草稿</button>
+    </div>
+    <main>
+      <section class="source-pane" aria-label="源码阅读">
+        <div class="pane-heading">
+          <h2>来源</h2>
+          <span>只读 · 不运行</span>
+        </div>
+        <div class="source-toolbar">
+          <select id="source-file" aria-label="源文件"></select
+          ><button id="attach-source">引用选中行</button>
+        </div>
+        <div class="source-caption">
+          <span id="selection-label">点行号选中；Shift 连选</span
+          ><span id="source-availability"></span>
+        </div>
+        <div class="source-caption">
+          选一段，引用一次；可累计添加不相邻的证据段。
+        </div>
+        <div id="source-lines" aria-label="源码行"></div>
+      </section>
+      <section class="annotation-pane" aria-label="人工标注">
+        <nav role="tablist" aria-label="标注类型">
+          <button role="tab" data-kind="interaction" aria-selected="true">
+            动作 <span></span>
+          </button>
+          <button role="tab" data-kind="authorization" aria-selected="false">
+            规定 <span></span>
+          </button>
+          <button role="tab" data-kind="relationship" aria-selected="false">
+            关系 <span></span>
+          </button>
+          <button role="tab" data-kind="probe" aria-selected="false">
+            Probe <span>可选</span>
+          </button>
+        </nav>
+        <div class="notes-body">
+          <div class="list-toolbar">
+            <span id="list-label">我的动作</span>
+            <div>
+              <button id="merge" hidden>合并选中</button
+              ><button id="add">新增</button>
+            </div>
+          </div>
+          <div id="entries"></div>
+          <div id="pair-overview" hidden></div>
+          <form id="editor" novalidate>
+            <div class="editor-heading">
+              <h2 id="editor-title">新增动作</h2>
+              <button type="button" id="split" hidden>拆分</button>
+            </div>
+            <div id="fields"></div>
+            <div id="source-refs"></div>
+            <details id="extra">
+              <summary>补充说明（有需要再填）</summary>
+              <label for="notes"
+                >关键材料、来源冲突或无法确定的地方；只补主表未表达的重要信息</label
+              ><textarea id="notes" rows="2"></textarea>
+            </details>
+            <div class="editor-footer">
+              <button type="button" id="remove" class="danger" hidden>
+                移除</button
+              ><span id="save-hint">保存的是你的标注，不是系统提案</span
+              ><button type="submit" id="save" class="primary">保存</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

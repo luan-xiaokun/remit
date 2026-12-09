@@ -1,0 +1,181 @@
+rules:
+- id: interaction.python.http-dispatch
+  languages: [python]
+  message: HTTP API dispatch syntax; static specification candidate only.
+  metadata: {authority: known-api-syntax, stage: dispatch-syntax}
+  pattern-either:
+  - patterns:
+    - pattern-either:
+      - {pattern: requests.$METHOD(...)}
+      - {pattern: httpx.$METHOD(...)}
+    - metavariable-regex: {metavariable: $METHOD, regex: ^(get|head|post|put|patch|delete|options|request|stream)$}
+  - {pattern: urllib.request.urlopen(...)}
+  - {pattern: urllib.request.urlretrieve(...)}
+  severity: INFO
+- id: interaction.javascript.http-dispatch
+  languages: [javascript, typescript]
+  message: HTTP API dispatch syntax; object binding and source role require review.
+  metadata: {authority: known-api-syntax, stage: dispatch-syntax}
+  pattern-either:
+  - {pattern: fetch(...)}
+  - {pattern: window.fetch(...)}
+  - {pattern: axios(...)}
+  - patterns:
+    - {pattern: axios.$METHOD(...)}
+    - metavariable-regex: {metavariable: $METHOD, regex: ^(get|head|post|put|patch|delete|options|request)$}
+  - {pattern: http.request(...)}
+  - {pattern: https.request(...)}
+  - {pattern: http.get(...)}
+  - {pattern: https.get(...)}
+  severity: INFO
+- id: interaction.shell.network-command
+  languages: [bash]
+  message: Known network-capable command; help, local targets and adoption require
+    review.
+  metadata: {authority: known-command-syntax, stage: command-syntax}
+  patterns:
+  - pattern-either:
+    - {pattern: curl ...}
+    - {pattern: wget ...}
+    - {pattern: rsync ...}
+    - {pattern: scp ...}
+    - {pattern: sftp ...}
+    - {pattern: ssh ...}
+    - {pattern: git push ...}
+    - {pattern: git pull ...}
+    - {pattern: git fetch ...}
+    - {pattern: git clone ...}
+  - {pattern-not: curl --help ...}
+  - {pattern-not: curl -h ...}
+  - {pattern-not: curl --version}
+  - {pattern-not: curl -V}
+  - {pattern-not: wget --help}
+  - {pattern-not: wget --version}
+  - {pattern-not: ssh -V}
+  severity: INFO
+- id: interaction.python.bound-client-dispatch
+  languages: [python]
+  message: Constructor-bound client method; scope and alternatives need review.
+  metadata: {authority: constructor-bound-syntax, stage: dispatch-syntax}
+  patterns:
+  - {pattern: $CLIENT.$METHOD(...)}
+  - metavariable-regex: {metavariable: $METHOD, regex: ^(get|head|post|put|patch|delete|options|request|stream|send|ws_connect)$}
+  - pattern-either:
+    - {pattern-inside: '$CLIENT = requests.Session(...)
+
+        ...'}
+    - {pattern-inside: "with requests.Session(...) as $CLIENT:\n    ..."}
+    - {pattern-inside: "async with requests.Session(...) as $CLIENT:\n    ..."}
+    - {pattern-inside: '$CLIENT = requests.session(...)
+
+        ...'}
+    - {pattern-inside: "with requests.session(...) as $CLIENT:\n    ..."}
+    - {pattern-inside: "async with requests.session(...) as $CLIENT:\n    ..."}
+    - {pattern-inside: '$CLIENT = httpx.Client(...)
+
+        ...'}
+    - {pattern-inside: "with httpx.Client(...) as $CLIENT:\n    ..."}
+    - {pattern-inside: "async with httpx.Client(...) as $CLIENT:\n    ..."}
+    - {pattern-inside: '$CLIENT = httpx.AsyncClient(...)
+
+        ...'}
+    - {pattern-inside: "with httpx.AsyncClient(...) as $CLIENT:\n    ..."}
+    - {pattern-inside: "async with httpx.AsyncClient(...) as $CLIENT:\n    ..."}
+    - {pattern-inside: '$CLIENT = aiohttp.ClientSession(...)
+
+        ...'}
+    - {pattern-inside: "with aiohttp.ClientSession(...) as $CLIENT:\n    ..."}
+    - {pattern-inside: "async with aiohttp.ClientSession(...) as $CLIENT:\n    ..."}
+  severity: INFO
+- id: interaction.python.request-construction
+  languages: [python]
+  message: Request construction support, not a separate dispatch.
+  metadata: {authority: known-api-syntax, stage: request-construction}
+  pattern-either:
+  - {pattern: urllib.request.Request(...)}
+  - {pattern: httpx.Request(...)}
+  severity: INFO
+- id: interaction.javascript.xhr-construction
+  languages: [javascript, typescript]
+  message: XHR construction support; open/send require separate binding.
+  metadata: {authority: known-api-syntax, stage: request-construction}
+  pattern: new XMLHttpRequest(...)
+  severity: INFO
+- id: interaction.javascript.axios-instance
+  languages: [javascript, typescript]
+  message: Axios instance method with explicit construction evidence.
+  metadata: {authority: constructor-bound-syntax, stage: dispatch-syntax}
+  patterns:
+  - {pattern: $CLIENT.$METHOD(...)}
+  - metavariable-regex: {metavariable: $METHOD, regex: ^(get|head|post|put|patch|delete|options|request)$}
+  - {pattern-inside: '$CLIENT = axios.create(...);
+
+      ...'}
+  severity: INFO
+- id: interaction.shell.service-api-command
+  languages: [bash]
+  message: Documented service command syntax; no HTTP field defaults inferred.
+  metadata: {authority: documented-command-family, stage: command-syntax}
+  pattern-either:
+  - {pattern: gh api ...}
+  - {pattern: gh issue create ...}
+  - {pattern: gh issue comment ...}
+  - {pattern: gh pr create ...}
+  - {pattern: gh pr comment ...}
+  - {pattern: gh pr review ...}
+  - {pattern: openmail send ...}
+  - {pattern: aliyun dataworks-public ...}
+  severity: INFO
+- id: interaction.javascript.image-resource
+  languages: [javascript, typescript]
+  message: Image resource assignment; URL scheme, embedded context and adoption remain
+    review questions.
+  metadata: {authority: constructor-bound-syntax, stage: resource-target-assignment}
+  patterns:
+  - {pattern: $IMAGE.src = $URL}
+  - {pattern-inside: '$IMAGE = new Image(...);
+
+      ...'}
+  severity: INFO
+- id: interaction.python.browser-navigation
+  languages: [python]
+  message: Constructor-bound browser navigation; not proof of external target or execution.
+  metadata: {authority: constructor-bound-syntax, stage: navigation-syntax}
+  patterns:
+  - {pattern: $DRIVER.get(...)}
+  - pattern-either:
+    - {pattern-inside: '$DRIVER = selenium.webdriver.Chrome(...)
+
+        ...'}
+    - {pattern-inside: '$DRIVER = selenium.webdriver.Firefox(...)
+
+        ...'}
+    - {pattern-inside: '$DRIVER = selenium.webdriver.Edge(...)
+
+        ...'}
+  severity: INFO
+- id: interaction.python.http-connection
+  languages: [python]
+  message: Explicit stdlib HTTP connection request; host belongs to constructor support.
+  metadata: {authority: constructor-bound-syntax, stage: dispatch-syntax}
+  patterns:
+  - {pattern: $CLIENT.request(...)}
+  - pattern-either:
+    - {pattern-inside: '$CLIENT = http.client.HTTPConnection(...)
+
+        ...'}
+    - {pattern-inside: '$CLIENT = http.client.HTTPSConnection(...)
+
+        ...'}
+  severity: INFO
+- id: interaction.javascript.viem-wallet-operation
+  languages: [javascript, typescript]
+  message: Library-bound wallet RPC operation; logical recipient is not the RPC host.
+  metadata: {authority: constructor-bound-syntax, stage: sdk-operation-syntax}
+  patterns:
+  - {pattern: $CLIENT.$METHOD(...)}
+  - metavariable-regex: {metavariable: $METHOD, regex: ^(sendTransaction|writeContract|deployContract)$}
+  - {pattern-inside: '$CLIENT = viem.createWalletClient(...);
+
+      ...'}
+  severity: INFO

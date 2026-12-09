@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Remit · 审核</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <strong>Remit</strong><span class="divider"> / </span
+        ><span>审核</span>
+      </div>
+      <div>
+        <span class="mode">加载中…</span><span id="reviewer"></span>
+      </div>
+    </header>
+    <section class="runbar">
+      <div>
+        <div class="eyebrow">本地审核</div>
+        <h1 id="run-name">加载中…</h1>
+        <div id="snapshot-notice" class="muted"></div>
+      </div>
+      <div class="run-actions">
+        <button id="export-annotation" hidden>
+          导出参考标注
+        </button>
+        <button id="refresh">刷新</button
+        ><button id="help">使用说明</button>
+      </div>
+    </section>
+    <div id="message" role="status" aria-live="polite"></div>
+    <p id="annotation-notice" class="muted" hidden></p>
+    <nav class="tabs" aria-label="对象类型">
+      <button data-kind="interaction" class="active">动作</button
+      ><button data-kind="authorization">规定</button
+      ><button data-kind="relationship">对应关系</button
+      ><button id="show-map" hidden>关系图</button
+      ><button id="show-overview" hidden>汇总视图</button
+      ><span id="counts"></span>
+    </nav>
+    <section
+      id="relationship-overview"
+      hidden
+      aria-label="对应关系汇总"
+    ></section>
+    <main>
+      <aside class="queue">
+        <div class="panel-heading">审核列表</div>
+        <input
+          id="search"
+          type="search"
+          aria-label="搜索"
+          placeholder="搜索…"
+        /><select id="filter" aria-label="按状态筛选">
+          <option value="all">全部</option>
+          <option value="pending">待审 / 暂缓</option>
+          <option value="accepted">已接受</option>
+          <option value="stale">失效的对应关系</option>
+          <option value="history">已拒绝 / 已替换</option>
+        </select>
+        <div id="objects"></div>
+        <div class="queue-actions">
+          <button id="add">新增</button
+          ><button id="merge">合并所选</button
+          ><button id="apply-check" hidden>按复查意见处理待审规定</button
+          ><button id="select-shown-pending">勾选列表中待审的</button
+          ><button id="review-selected">批量处理所选</button>
+        </div>
+      </aside>
+      <section class="source-panel">
+        <div class="panel-heading">
+          <span>原文</span>
+        </div>
+        <select id="source-file" aria-label="源文件"></select>
+        <div class="source-toolbar">
+          <label
+            >第
+            <input id="source-start" type="number" min="1" value="1" /></label
+          ><label
+            >至 <input id="source-end" type="number" min="1" value="1" /> 行</label
+          ><button id="select-source">把这几行作为依据</button>
+        </div>
+        <div class="citation-controls">
+          <strong>标出引用</strong>
+          <label
+            ><input
+              id="citations-interaction"
+              type="checkbox"
+              checked
+            />动作</label
+          >
+          <label
+            ><input
+              id="citations-authorization"
+              type="checkbox"
+              checked
+            />规定</label
+          >
+          <label
+            ><input id="citations-history" type="checkbox" />包括已拒绝和历史版本</label
+          >
+        </div>
+        <p id="citation-notice" class="muted">
+          标出的是被引用的行，没标出的行不代表没有相关内容。
+        </p>
+        <div id="source" tabindex="0" aria-label="原文"></div>
+        <div id="evidence" class="evidence">
+          <p class="muted">点字段旁的“依据”查看原文。</p>
+        </div>
+      </section>
+      <section class="object-panel">
+        <div class="panel-heading">
+          <span id="object-heading">请选择一项</span
+          ><span id="object-status"></span>
+        </div>
+        <div id="lineage"></div>
+        <div id="endpoints"></div>
+        <div id="object-toolbar">
+          <button id="edit">修改</button
+          ><button id="split">拆分</button
+          ><button id="diff">比较版本</button
+          ><button id="discard" hidden>放弃草稿</button>
+        </div>
+        <div id="guided-suggestions"></div>
+        <div id="editor"></div>
+        <div id="comparison" hidden></div>
+        <div id="audit"></div>
+        <div class="decision-panel">
+          <label for="reason">理由（可不填）</label
+          ><textarea
+            id="reason"
+            rows="2"
+            placeholder="不填则记为“审核者确认”"
+          ></textarea>
+          <p id="draft-hint" class="muted" hidden>
+            正在编辑草稿，所以“接受”“拒绝”暂时隐藏。点“保存并接受”一步完成；只点“只保存”的话，新版本会追加在列表最后并自动选中，再对它点“接受”。原来那条不用再动。
+          </p>
+          <div class="decisions">
+            <button id="save-accept" class="primary" hidden>
+              保存并接受</button
+            ><button id="save" hidden>
+              只保存</button
+            ><button id="accept" class="primary">接受</button
+            ><button id="reject">拒绝</button
+            ><button id="reject-na" hidden>拒绝（不适用）</button
+            ><button id="defer">暂缓</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="relationship-map" aria-labelledby="map-title">
+      <div class="map-heading">
+        <div>
+          <h2 id="map-title">关系图</h2>
+          <p class="muted">只读。点一个动作或规定，查看它的对应关系。</p>
+        </div>
+        <button id="close-map">关闭</button>
+      </div>
+      <div class="map-controls">
+        <span class="legend applies">适用</span
+        ><span class="legend unresolved">说不清</span>
+        <label
+          ><input id="map-negatives" type="checkbox" /> 显示已审的“不适用”</label
+        >
+        <label
+          ><input id="map-proposals" type="checkbox" /> 显示待审提议</label
+        >
+        <button id="map-reset">显示全部</button>
+      </div>
+      <p id="map-summary" class="muted"></p>
+      <div class="map-scroll">
+        <svg
+          id="map-drawing"
+          aria-label="规定与动作的关系图"
+        ></svg>
+      </div>
+      <div id="map-pairs" aria-live="polite"></div>
+      <details class="group">
+        <summary>
+          失效和历史版本
+        </summary>
+        <div id="map-history" class="group-body"></div>
+      </details>
+    </dialog>
+    <dialog id="guide">
+      <h2>使用说明</h2>
+      <p>先看原文再判断。字段旁的“依据”会显示支持它的原文行。</p>
+      <p>
+        修改、新增、拆分、合并都会生成一个新版本，接受后才生效；原来的版本在新版本被接受前保持有效。拆分出的每一份都要接受。
+      </p>
+      <p>
+        对应关系的“适用 / 不适用 / 说不清”是对规定是否管这个动作的判断，和你是否接受这条判断是两回事；“适用”也不表示允许这样做。暂缓表示还没审完。
+      </p>
+      <p>
+        <b>快捷键：</b>J / K 上一条 / 下一条；E 开始修改；Ctrl/⌘+Enter 执行当前操作。
+      </p>
+      <p>草稿存在这个浏览器里。</p>
+      <button id="close-guide">关闭</button>
+    </dialog>
+  </body>
+</html>

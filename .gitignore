@@ -1,0 +1,47 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Design files
+docs/design/
+
+# Local issue tracking
+.scratch/
+
+# Data
+data/skill-benchmark/
+data/legacy/
+
+# Local research and evaluation assets
+eval/cases/
+eval/gold/
+eval/manifests/
+eval/results/
+eval/legacy/
+
+# Generated run outputs
+outputs/
+**/agent-runs/
+
+# Canonical case source and run workspaces
+
+# Session-local source-bearing review card buffers
+reviews/sessions/*/cards/
+
+# Local L2 authorization extraction review sidecars
+**/reviews/authorization-sessions/
+**/reviews/authorization-finalizations/
+
+# Local configuration
+config/*.local.yaml
+
+AGENTS.md

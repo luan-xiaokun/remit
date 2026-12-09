@@ -1,0 +1,6 @@
+# Direct versions used by the standalone CLI experiment; not a production lock.
+openai==2.48.0
+pydantic==2.13.4
+markdown-it-py==4.2.0
+pytest==9.1.1
+ruff==0.15.22

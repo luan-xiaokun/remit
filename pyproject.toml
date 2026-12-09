@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.31,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "remit"
+version = "0.1.0"
+description = "Reconstructed static specifications of agent Skill packages"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "markdown-it-py>=4.2.0,<5",
+    "openai==2.48.0",
+]
+
+[dependency-groups]
+dev = [
+    "hatchling>=1.31,<2",
+    "pytest>=9.1.1,<10",
+    "ruff>=0.15.22,<0.16",
+]
+
+[project.scripts]
+remit = "remit.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/remit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py313"

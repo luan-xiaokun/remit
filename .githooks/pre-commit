@@ -1,0 +1,14 @@
+#!/bin/sh
+# Keep the fast, deterministic style gate at the commit boundary. Limit it
+# to staged Python paths so historic formatting debt does not block unrelated
+# commits; any changed Python file must nevertheless be formatted and linted.
+set -eu
+
+# Repository paths contain no whitespace; expand the newline-separated list
+# into arguments rather than applying checks to the whole tree.
+STAGED_PYTHON=$(git diff --cached --name-only --diff-filter=ACMR -- '*.py')
+if [ -n "$STAGED_PYTHON" ]; then
+    set -- $STAGED_PYTHON
+    uv run ruff format --check "$@"
+    uv run ruff check "$@"
+fi
