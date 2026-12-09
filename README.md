@@ -107,3 +107,7 @@ annotations under `eval/cases/`, `eval/gold/`, `eval/manifests/` and
 
 The Skill packages used in the evaluation are listed, with their upstream
 locations and file hashes, in `packages/README.md`.
+
+## License
+
+MIT; see `LICENSE`.
